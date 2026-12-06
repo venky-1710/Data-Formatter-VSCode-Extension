@@ -1,6 +1,8 @@
-# Manual, intentional Marketplace publish. Never runs automatically — only on a
-# user-triggered workflow_dispatch, so no release is ever published as a side effect
-# of ordinary development pushes.
+# Intentional Marketplace publish. Triggers only on:
+#   - pushing a version tag matching v* (e.g. v0.1.1) — the tag push itself is the
+#     confirmation, so push a tag only when you intend to publish that version, or
+#   - a manual workflow_dispatch with confirm: publish typed in.
+# Never runs automatically as a side effect of ordinary development pushes to main.
 #
 # Uses VS Code Marketplace Trusted Publishing (OIDC): no Personal Access Token is
 # stored anywhere. This requires a Trusted Publishing policy to already exist at
@@ -9,6 +11,9 @@
 name: Publish to Marketplace
 
 on:
+  push:
+    tags:
+      - 'v*'
   workflow_dispatch:
     inputs:
       confirm:
@@ -17,7 +22,7 @@ on:
 
 jobs:
   publish:
-    if: ${{ github.event.inputs.confirm == 'publish' }}
+    if: ${{ github.event_name == 'push' || github.event.inputs.confirm == 'publish' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
