@@ -1,0 +1,45 @@
+# Manual, intentional Marketplace publish. Never runs automatically — only on a
+# user-triggered workflow_dispatch, so no release is ever published as a side effect
+# of ordinary development pushes.
+#
+# This workflow does not itself publish credentials. Configure Marketplace
+# authentication as a repository/environment secret (or, once generally available,
+# via OIDC Trusted Publishing per the VS Code Marketplace's current documentation)
+# before running it. Nothing here invents or hardcodes a publisher identity or token.
+name: Publish to Marketplace
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type "publish" to confirm an intentional release'
+        required: true
+
+jobs:
+  publish:
+    if: ${{ github.event.inputs.confirm == 'publish' }}
+    runs-on: ubuntu-latest
+    environment: marketplace
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build and package
+        run: |
+          npm run compile
+          npm run lint
+          npm run test:unit
+          npm run build
+          npm run package
+
+      - name: Publish
+        run: npx vsce publish --packagePath *.vsix
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}

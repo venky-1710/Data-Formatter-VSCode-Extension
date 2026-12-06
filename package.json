@@ -1,0 +1,257 @@
+{
+  "name": "data-formatter",
+  "displayName": "Data Formatter – JSON, SQL & Code Beautifier",
+  "description": "Unified formatting and beautification for JSON, SQL, YAML, JavaScript, TypeScript, HTML, CSS and Markdown.",
+  "version": "0.1.0",
+  "publisher": "data-formatter",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/data-formatter/data-formatter-vscode-extension.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Formatters",
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "formatter",
+    "beautifier",
+    "json",
+    "sql",
+    "yaml",
+    "prettier",
+    "minify"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "dataFormatter.formatDocument",
+        "title": "Data Formatter: Format Document"
+      },
+      {
+        "command": "dataFormatter.formatSelection",
+        "title": "Data Formatter: Format Selection"
+      },
+      {
+        "command": "dataFormatter.beautifyJson",
+        "title": "Data Formatter: Beautify JSON"
+      },
+      {
+        "command": "dataFormatter.minifyJson",
+        "title": "Data Formatter: Minify JSON"
+      },
+      {
+        "command": "dataFormatter.formatSql",
+        "title": "Data Formatter: Format SQL"
+      },
+      {
+        "command": "dataFormatter.selectSqlDialect",
+        "title": "Data Formatter: Select SQL Dialect"
+      },
+      {
+        "command": "dataFormatter.openSettingsDashboard",
+        "title": "Data Formatter: Open Settings Dashboard"
+      },
+      {
+        "command": "dataFormatter.openPlayground",
+        "title": "Data Formatter: Open Formatter Playground"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "dataFormatter.formatDocument"
+        },
+        {
+          "command": "dataFormatter.formatSelection"
+        },
+        {
+          "command": "dataFormatter.beautifyJson"
+        },
+        {
+          "command": "dataFormatter.minifyJson"
+        },
+        {
+          "command": "dataFormatter.formatSql"
+        },
+        {
+          "command": "dataFormatter.selectSqlDialect"
+        },
+        {
+          "command": "dataFormatter.openSettingsDashboard"
+        },
+        {
+          "command": "dataFormatter.openPlayground"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "dataFormatter.formatDocument",
+          "group": "1_modification"
+        },
+        {
+          "command": "dataFormatter.formatSql",
+          "group": "1_modification",
+          "when": "editorLangId == sql"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "dataFormatter",
+          "title": "Data Formatter",
+          "icon": "media/sidebar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "dataFormatter": [
+        {
+          "id": "dataFormatter.quickAccessView",
+          "name": "Data Formatter",
+          "type": "webview"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Data Formatter",
+      "properties": {
+        "dataFormatter.formatOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Format supported documents automatically on save."
+        },
+        "dataFormatter.indentStyle": {
+          "type": "string",
+          "enum": [
+            "space",
+            "tab"
+          ],
+          "default": "space",
+          "description": "Indentation style used by formatters that respect it."
+        },
+        "dataFormatter.indentSize": {
+          "type": "number",
+          "default": 2,
+          "minimum": 1,
+          "maximum": 16,
+          "description": "Number of spaces per indentation level."
+        },
+        "dataFormatter.maxLineWidth": {
+          "type": "number",
+          "default": 80,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Preferred maximum line width (print width) for formatters that support it."
+        },
+        "dataFormatter.trimTrailingWhitespace": {
+          "type": "boolean",
+          "default": true,
+          "description": "Remove trailing whitespace from formatted output."
+        },
+        "dataFormatter.insertFinalNewline": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ensure formatted documents end with a single newline."
+        },
+        "dataFormatter.enableNotifications": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show success and error notifications after formatting."
+        },
+        "dataFormatter.formatterPriority": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "description": "Ordered list of preferred formatter provider ids, used when multiple providers support the same language."
+        },
+        "dataFormatter.json.sortKeys": {
+          "type": "boolean",
+          "default": false,
+          "description": "Sort object keys alphabetically when formatting JSON."
+        },
+        "dataFormatter.json.indentSize": {
+          "type": "number",
+          "default": 2,
+          "minimum": 1,
+          "maximum": 16,
+          "description": "Indentation size used specifically for JSON formatting (overrides dataFormatter.indentSize for JSON)."
+        },
+        "dataFormatter.sql.dialect": {
+          "type": "string",
+          "enum": [
+            "sql",
+            "mysql",
+            "postgresql",
+            "sqlite",
+            "tsql"
+          ],
+          "default": "sql",
+          "description": "SQL dialect used when formatting SQL documents."
+        },
+        "dataFormatter.sql.keywordCase": {
+          "type": "string",
+          "enum": [
+            "preserve",
+            "upper",
+            "lower"
+          ],
+          "default": "upper",
+          "description": "Casing applied to SQL keywords."
+        },
+        "dataFormatter.sql.indentSize": {
+          "type": "number",
+          "default": 2,
+          "minimum": 1,
+          "maximum": 16,
+          "description": "Indentation size used specifically for SQL formatting."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.config.js",
+    "watch": "node esbuild.config.js --watch",
+    "compile": "tsc --noEmit -p ./",
+    "lint": "eslint src --ext .ts,.tsx",
+    "test:unit": "vitest run",
+    "pretest:integration": "tsc -p ./tsconfig.test.json",
+    "test:integration": "node ./out/test/integration/runTest.js",
+    "pretest": "npm run compile && npm run lint",
+    "test": "npm run test:unit && npm run test:integration",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/glob": "^8.1.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.11.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^2.24.0",
+    "esbuild": "^0.20.0",
+    "eslint": "^8.56.0",
+    "glob": "^15.0.0",
+    "mocha": "^12.0.3",
+    "typescript": "^5.4.0",
+    "vitest": "^1.3.0"
+  },
+  "dependencies": {
+    "prettier": "^3.2.5",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "sql-formatter": "^15.3.2"
+  }
+}
