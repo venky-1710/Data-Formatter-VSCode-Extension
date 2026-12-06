@@ -1,9 +1,10 @@
 import * as assert from 'assert';
 import * as vscode from 'vscode';
+import { EXTENSION_ID } from './extension-id';
 
 describe('Format on save', () => {
   before(async () => {
-    await vscode.extensions.getExtension('data-formatter.data-formatter')?.activate();
+    await vscode.extensions.getExtension(EXTENSION_ID)?.activate();
   });
 
   afterEach(async () => {

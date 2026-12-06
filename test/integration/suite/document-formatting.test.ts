@@ -1,5 +1,6 @@
 import * as assert from 'assert';
 import * as vscode from 'vscode';
+import { EXTENSION_ID } from './extension-id';
 
 async function openUntitled(languageId: string, content: string): Promise<vscode.TextEditor> {
   const document = await vscode.workspace.openTextDocument({ language: languageId, content });
@@ -8,7 +9,7 @@ async function openUntitled(languageId: string, content: string): Promise<vscode
 
 describe('Document formatting (real editor commands)', () => {
   before(async () => {
-    await vscode.extensions.getExtension('data-formatter.data-formatter')?.activate();
+    await vscode.extensions.getExtension(EXTENSION_ID)?.activate();
   });
 
   it('formats a JSON document in place via dataFormatter.formatDocument', async () => {

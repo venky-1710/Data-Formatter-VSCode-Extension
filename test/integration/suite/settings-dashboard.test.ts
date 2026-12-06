@@ -1,5 +1,6 @@
 import * as assert from 'assert';
 import * as vscode from 'vscode';
+import { EXTENSION_ID } from './extension-id';
 
 function countTabsLabeled(label: string): number {
   const tabs = vscode.window.tabGroups.all.flatMap((group) => group.tabs);
@@ -19,7 +20,7 @@ async function waitUntil(predicate: () => boolean, timeoutMs = 5000, intervalMs 
 
 describe('Settings Dashboard webview', () => {
   before(async () => {
-    await vscode.extensions.getExtension('data-formatter.data-formatter')?.activate();
+    await vscode.extensions.getExtension(EXTENSION_ID)?.activate();
   });
 
   it('registers the openSettingsDashboard command', async () => {

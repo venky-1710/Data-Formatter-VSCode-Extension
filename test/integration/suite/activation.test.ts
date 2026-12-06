@@ -1,7 +1,6 @@
 import * as assert from 'assert';
 import * as vscode from 'vscode';
-
-const EXTENSION_ID = 'data-formatter.data-formatter';
+import { EXTENSION_ID } from './extension-id';
 
 describe('Extension activation', () => {
   it('is present and activates', async () => {
