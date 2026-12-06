@@ -32,12 +32,12 @@ jobs:
       - name: Unit tests
         run: npm run test:unit
 
+      - name: Build
+        run: npm run build
+
       - name: Integration tests
         run: xvfb-run -a npm run test:integration
         if: runner.os == 'Linux'
-
-      - name: Build
-        run: npm run build
 
       - name: Package VSIX
         run: npm run package
