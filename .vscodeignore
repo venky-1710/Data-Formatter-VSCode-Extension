@@ -1,4 +1,5 @@
 .vscode/**
+.claude/**
 src/**
 test/**
 out/**
@@ -6,9 +7,12 @@ out/**
 .prettierrc.json
 .gitignore
 tsconfig.json
+tsconfig.test.json
 esbuild.config.js
+esbuild.import-meta-url-shim.js
 vitest.config.ts
 **/*.map
 **/.github/**
 docs/**
 node_modules/**
+*.vsix

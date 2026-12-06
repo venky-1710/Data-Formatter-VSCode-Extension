@@ -7,7 +7,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/data-formatter/data-formatter-vscode-extension.git"
+    "url": "https://github.com/venky-1710/Data-Formatter-VSCode-Extension.git"
   },
   "engines": {
     "vscode": "^1.85.0"
